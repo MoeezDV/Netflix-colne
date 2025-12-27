@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix-clone</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: "poppins", "sans-serif";
+      box-shadow: 0;
+    }
+    body {
+      background: black;
+      color: white;
+    }
+    .header {
+      width: 100%;
+      height: 100vh;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url(headerimage.jpg.png);
+      background-size: cover;
+      background-position: center;
+      padding: 5px 2%;
+      position: relative;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 90px;
+    }
+    .logo {
+      width: 150px;
+      cursor: pointer;
+    }
+    nav button {
+      border: 0;
+      outline: 0;
+      background: #db0001;
+      color: #fff;
+      padding: 7px 20px;
+      font-size: 12px;
+      border-radius: 4px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    .language {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      padding: 7px 5px;
+      border: 1px solid white;
+    }
+    .language img {
+      width: 10px;
+      margin-left: 10px;
+    }
+    .header-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      margin-top: 100px;
+    }
+    .header-content h1 {
+      font-size: 60px;
+      line-height: 70px;
+      font-weight: 60px;
+      max-width: 650px;
+    }
+    .header-content h3 {
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+    .email {
+      background: white;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      margin-top: 30px;
+      overflow: hidden;
+    }
+    .email input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      margin-left: 20px;
+    }
+    .email button {
+      background: #db0001;
+      border: 0;
+      outline: 0;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 15px 30px;
+    }
+    /*features*/
+    .featurs {
+      padding: 50px 12%;
+      font-size: 22px;
+    }
+    .row {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 50px 50px;
+    }
+    .tex-col {
+      flex-basis: 35%;
+      margin-bottom: 20px;
+      margin-left: 80px;
+    }
+    .img-col {
+      flex-basis: 50%;
+      margin-bottom: 20px;
+    }
+    .img-col img {
+      display: block;
+      width: 90%;
+      margin: auto;
+    }
+    .featurs h1 {
+      font-size: 100px;
+      font-weight: 800;
+      margin-top: 20px;
+    }
+    .featurs p {
+      font-size: 20px;
+      font-weight: 200px;
+      margin-bottom: 20px;
+    }
+    .faq {
+      padding: 10px 20%;
+      text-align: center;
+      font-size: 18px;
+    }
+    .faq h2 {
+      font-weight: 500;
+      font-size: 40px;
+    }
+    .accordian {
+      margin: 60px auto;
+      width: 100%;
+      max-width: 750px;
+    }
+    .accordian li {
+      list-style: none;
+      width: 100%;
+      padding: 5px;
+    }
+    .accordian li label {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      font-size: 18px;
+      font-weight: 500;
+      background: #303030;
+      margin-bottom: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+    label::after {
+      content: "+";
+      font-size: 34px;
+      position: absolute;
+      right: 20px;
+      transition: transform 1s;
+    }
+    input[type="radio"] {
+      display: none;
+    }
+    .accordian .content {
+      background: #303030;
+      text-align: left;
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-heigth 0.5s, padding 0.5s;
+    }
+    .accordian input[type="radio"]:checked + label + .content {
+      max-height: 600px;
+      padding: 30px 20px;
+    }
+    .accordian input[type="radio"]:checked + label::after {
+      transform: rotate(135deg);
+    }
+    .faq .email-signup {
+      max-width: 600px;
+      margin: 20px auto 60px;
+    }
+    .faq small {
+      font-size: 13px;
+    }
+    @media (max-width: 480px) {
+      nav {
+        padding: 20px;
+      }
+    }
+    @media (max-width: 768px) {
+      nav {
+        padding: 20px;
+
+        font-size: 14px;
+      }
+    }
+    @media (max-width: 1024px) {
+      body {
+        font-size: 14px;
+      }
+    }
+    @media (max-width: 1200px) {
+      body {
+        font-size: 14px;
+      }
+    }
+  </style>
+  <body>
+    <div class="header">
+      <nav>
+        <img src="logo.png" class="logo" />
+        <div>
+          <button class="language">
+            English <img src="down-icon.png" alt="" />
+          </button>
+          <button>Sign in</button>
+        </div>
+      </nav>
+      <div class="header-content">
+        <h1>Unlimited movies, TV shows, and</h1>
+        <h3>Watch anywhere. Cancel anytime</h3>
+        <p>
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <form class="email">
+          <input type="email" placeholder="Email address" />
+          <button type="submit">Get started</button>
+        </form>
+      </div>
+    </div>
+    <div class="features">
+      <div class="row">
+        <div class="tex-col">
+          <h1>Enjoy on your TV</h1>
+          <p>
+            Watch on smart TVs, PlayStation, Xbox, Chromecast,<br />
+            Apple TV, Blue-ray players and more
+          </p>
+        </div>
+        <div class="img-col">
+          <img src="feature-1.png" alt="" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="img-col">
+          <img src="feature-2.png" alt="" />
+        </div>
+        <div class="tex-col">
+          <h1>Download youe shows <br />to watch offline.</h1>
+          <p>
+            Save your favourites easily and always have <br />something to
+            Watch.
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="tex-col">
+          <h1>Watch everywhere.</h1>
+          <p>
+            Stream unlimited movies and TV shows on your
+            <br />phone,tablet,laptop,and TV
+          </p>
+        </div>
+        <div class="img-col">
+          <img src="feature-3.png" alt="" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="img-col">
+          <img src="feature-4.png" alt="" />
+        </div>
+        <div class="tex-col">
+          <h1>
+            Create profiles for <br />
+            children.
+          </h1>
+          <p>
+            Send children on adventures with their <br />favourite characters in
+            a space made just for <br />them free with your membership.
+          </p>
+        </div>
+      </div>
+      <div class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <ul class="accordian">
+          <li>
+            <input type="radio" name="accordian" id="1st" />
+            <label for="1st">What is Netflix</label>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste
+                excepturi provident quas expedita inventore perferendis totam
+                earum nesciunt vel natus, quis sapiente quam fugiat? Eius sunt
+                sequi sint laborum voluptate qui esse rem rerum. Cum facere
+                molestiae illo ipsum, suscipit illum fuga, rem quisquam dolores
+                praesentium voluptates distinctio beatae quibusdam.
+              </p>
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="accordian" id="2nd" />
+            <label for="2nd">How much does Netflix cost?</label>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste
+                excepturi provident quas expedita inventore perferendis totam
+                earum nesciunt vel natus, quis sapiente quam fugiat? Eius sunt
+                sequi sint laborum voluptate qui esse rem rerum. Cum facere
+                molestiae illo ipsum, suscipit illum fuga, rem quisquam dolores
+                praesentium voluptates distinctio beatae quibusdam.
+              </p>
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="accordian" id="3rd" />
+            <label for="3rd">Where can I watch?</label>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste
+                excepturi provident quas expedita inventore perferendis totam
+                earum nesciunt vel natus, quis sapiente quam fugiat? Eius sunt
+                sequi sint laborum voluptate qui esse rem rerum. Cum facere
+                molestiae illo ipsum, suscipit illum fuga, rem quisquam dolores
+                praesentium voluptates distinctio beatae quibusdam.
+              </p>
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="accordian" id="4th" />
+            <label for="4th">How do I Cancel</label>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste
+                excepturi provident quas expedita inventore perferendis totam
+                earum nesciunt vel natus, quis sapiente quam fugiat? Eius sunt
+                sequi sint laborum voluptate qui esse rem rerum. Cum facere
+                molestiae illo ipsum, suscipit illum fuga, rem quisquam dolores
+                praesentium voluptates distinctio beatae quibusdam.
+              </p>
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="accordian" id="5th" />
+            <label for="5th">What can I watch on Netflix?</label>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste
+                excepturi provident quas expedita inventore perferendis totam
+                earum nesciunt vel natus, quis sapiente quam fugiat? Eius sunt
+                sequi sint laborum voluptate qui esse rem rerum. Cum facere
+                molestiae illo ipsum, suscipit illum fuga, rem quisquam dolores
+                praesentium voluptates distinctio beatae quibusdam.
+              </p>
+            </div>
+          </li>
+          <li>
+            <input type="radio" name="accordian" id="6th" />
+            <label for="6th">Is Netflix is good for kids?</label>
+            <div class="content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste
+                excepturi provident quas expedita inventore perferendis totam
+                earum nesciunt vel natus, quis sapiente quam fugiat? Eius sunt
+                sequi sint laborum voluptate qui esse rem rerum. Cum facere
+                molestiae illo ipsum, suscipit illum fuga, rem quisquam dolores
+                praesentium voluptates distinctio beatae quibusdam.
+              </p>
+            </div>
+          </li>
+        </ul>
+        <small>
+          Ready to watch? Enter your email to create or restart your
+          membership.</small
+        >
+        <form class="email">
+          <input type="email" placeholder="Email address" />
+          <button type="submit">Get started</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
